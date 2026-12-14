@@ -8,3 +8,7 @@ A simple to-do web application (CSC418 DevOps, Assignment 3).
 - **Results:** emailed to the author of the pushed commit
 
 Run locally: `docker compose up -d --build`, then open http://localhost
+
+## Pipeline
+
+Every push to `main` triggers the Jenkins pipeline through a GitHub webhook.
