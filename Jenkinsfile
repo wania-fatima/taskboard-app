@@ -17,7 +17,7 @@ pipeline {
         COMPOSE_PROJECT  = 'todoapp'          // must match "name:" in docker-compose.yml
         APP_NETWORK      = 'todoapp_default'  // network created by Docker Compose
         TEST_IMAGE       = 'taskboard-selenium-tests'
-        APP_PUBLIC_HOST  = '16.176.195.164'      // used for the link in the email
+        APP_PUBLIC_HOST  = '13.236.33.195'      // used for the link in the email
     }
 
     options {
