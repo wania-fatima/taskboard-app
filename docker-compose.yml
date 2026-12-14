@@ -1,0 +1,38 @@
+name: todoapp
+
+services:
+  db:
+    image: mysql:8.0
+    # Low-memory settings so it fits on a free-tier instance
+    command: ["--performance-schema=OFF", "--innodb-buffer-pool-size=32M", "--innodb-log-buffer-size=4M", "--max-connections=30", "--key-buffer-size=8M"]
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpass
+      MYSQL_DATABASE: taskdb
+      MYSQL_USER: taskuser
+      MYSQL_PASSWORD: taskpass
+    volumes:
+      - db_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-ptaskpass", "-utaskuser"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  web:
+    build: .
+    restart: unless-stopped
+    environment:
+      DB_HOST: db
+      DB_USER: taskuser
+      DB_PASSWORD: taskpass
+      DB_NAME: taskdb
+      SECRET_KEY: change-me-in-production
+    ports:
+      - "${APP_PORT:-80}:5000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  db_data:

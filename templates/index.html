@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}TaskBoard - My Tasks{% endblock %}
+{% block content %}
+<h1 id="page-heading">My Tasks</h1>
+
+<div class="stats">
+  <span>Total: <strong id="count-total">{{ total }}</strong></span>
+  <span>Completed: <strong id="count-done">{{ done }}</strong></span>
+</div>
+
+<form id="add-form" class="card" action="{{ url_for('add') }}" method="post">
+  <input type="text" id="task-title" name="title" placeholder="What needs to be done?">
+  <select id="task-priority" name="priority">
+    {% for p in priorities %}
+      <option value="{{ p }}" {% if p == 'Medium' %}selected{% endif %}>{{ p }}</option>
+    {% endfor %}
+  </select>
+  <button type="submit" id="add-btn">Add Task</button>
+</form>
+
+<form id="search-form" class="search" action="{{ url_for('index') }}" method="get">
+  <input type="text" id="search" name="q" value="{{ q }}" placeholder="Search tasks">
+  <button type="submit" id="search-btn">Search</button>
+  {% if q %}<a href="{{ url_for('index') }}" id="clear-search">Clear</a>{% endif %}
+</form>
+
+{% if tasks %}
+<ul id="task-list">
+  {% for task in tasks %}
+  <li class="task {% if task.done %}done{% endif %}" data-id="{{ task.id }}">
+    <span class="task-title">{{ task.title }}</span>
+    <span class="priority priority-{{ task.priority|lower }}">{{ task.priority }}</span>
+    <div class="actions">
+      <form action="{{ url_for('toggle', task_id=task.id) }}" method="post">
+        <button type="submit" class="toggle-btn">{% if task.done %}Undo{% else %}Complete{% endif %}</button>
+      </form>
+      <a href="{{ url_for('edit', task_id=task.id) }}" class="edit-link">Edit</a>
+      <form action="{{ url_for('delete', task_id=task.id) }}" method="post">
+        <button type="submit" class="delete-btn">Delete</button>
+      </form>
+    </div>
+  </li>
+  {% endfor %}
+</ul>
+{% else %}
+<p id="no-tasks">No tasks found.</p>
+{% endif %}
+
+{% if done > 0 %}
+<form action="{{ url_for('clear_completed') }}" method="post">
+  <button type="submit" id="clear-completed-btn" class="secondary">Clear completed</button>
+</form>
+{% endif %}
+{% endblock %}

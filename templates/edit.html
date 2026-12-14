@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}TaskBoard - Edit Task{% endblock %}
+{% block content %}
+<h1 id="page-heading">Edit Task</h1>
+<form id="edit-form" class="card" method="post">
+  <input type="text" id="edit-title" name="title" value="{{ task.title }}">
+  <select id="edit-priority" name="priority">
+    {% for p in priorities %}
+      <option value="{{ p }}" {% if p == task.priority %}selected{% endif %}>{{ p }}</option>
+    {% endfor %}
+  </select>
+  <button type="submit" id="save-btn">Save</button>
+  <a href="{{ url_for('index') }}" id="cancel-link">Cancel</a>
+</form>
+{% endblock %}

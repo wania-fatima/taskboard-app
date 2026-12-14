@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}TaskBoard - About{% endblock %}
+{% block content %}
+<h1 id="page-heading">About TaskBoard</h1>
+<p id="about-text">TaskBoard is a simple to-do list application built with Flask and a MySQL database.
+It is deployed with Docker Compose by a Jenkins pipeline running on AWS EC2 and tested with Selenium.</p>
+<a href="{{ url_for('index') }}" id="back-link">Back to tasks</a>
+{% endblock %}
